@@ -36,17 +36,7 @@ Avoid encoding mutable display names in identifiers. Prefer stable platform IDs.
 
 Store enough application metadata to verify and repair object state:
 
-```ts
-interface StoredObjectRecord {
-  organizationId: string
-  objectId: string
-  lifecycle: 'uploading' | 'ready' | 'deleting' | 'failed'
-  mediaType: string
-  size: number
-  checksum?: string
-  createdAt: string
-}
-```
+Store the organization ID, object ID, lifecycle state, media type, size, optional checksum, and creation timestamp. Keep lifecycle values explicit, such as `uploading`, `ready`, `deleting`, and `failed`.
 
 The application record is the source of truth for business state. The object identifier points to durable bytes.
 
