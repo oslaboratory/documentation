@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "defaultProject": "fabric",
+  "projects": [
+    {
+      "id": "fabric",
+      "title": "Fabric",
+      "routePrefix": "/docs/fabric",
+      "defaultDomain": "storage",
+      "domains": [
+        {
+          "id": "storage",
+          "title": "Storage",
+          "routePrefix": "/docs/fabric/storage",
+          "defaultArea": "guides",
+          "areas": [
+            {
+              "id": "guides",
+              "title": "Guides",
+              "routePrefix": "/docs/fabric/storage/guides",
+              "defaultPage": { "sourceId": "central", "pageId": "overview" },
+              "navigation": [
+                {
+                  "kind": "group",
+                  "id": "start",
+                  "title": "Get started",
+                  "children": [
+                    { "kind": "page", "pageId": "overview" },
+                    { "kind": "page", "pageId": "quickstart" }
+                  ]
+                },
+                {
+                  "kind": "group",
+                  "id": "learn",
+                  "title": "Learn",
+                  "children": [
+                    { "kind": "page", "pageId": "concepts" },
+                    { "kind": "page", "pageId": "security" },
+                    { "kind": "page", "pageId": "reliability" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Fabric Storage",
+      "description": "Durable object storage for applications built on Fabric.",
+      "slug": "overview",
+      "file": "storage/overview.md",
+      "draft": false
+    },
+    {
+      "id": "quickstart",
+      "title": "Quickstart",
+      "description": "Plan and validate your first Fabric Storage integration.",
+      "slug": "quickstart",
+      "file": "storage/quickstart.md",
+      "draft": false
+    },
+    {
+      "id": "concepts",
+      "title": "Core concepts",
+      "description": "Understand objects, namespaces, metadata, and access boundaries.",
+      "slug": "concepts",
+      "file": "storage/concepts.md",
+      "draft": false
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "description": "Design least-privilege access and protect sensitive data.",
+      "slug": "security",
+      "file": "storage/security.md",
+      "draft": false
+    },
+    {
+      "id": "reliability",
+      "title": "Reliability",
+      "description": "Build predictable failure handling and recovery workflows.",
+      "slug": "reliability",
+      "file": "storage/reliability.md",
+      "draft": false
+    }
+  ]
+}
