@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "storage-api",
+      "title": "Storage API reference",
+      "description": "Generated interface reference for Fabric Storage operations.",
+      "slug": "",
+      "file": "storage-api.md",
+      "draft": false,
+      "version": "v1"
+    }
+  ],
+  "navigation": [
+    { "kind": "page", "pageId": "storage-api" }
+  ]
+}

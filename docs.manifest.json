@@ -13,6 +13,23 @@
           "title": "Storage",
           "routePrefix": "/docs/fabric/storage",
           "defaultArea": "guides",
+          "apis": [
+            {
+              "id": "storage-api",
+              "title": "Storage API",
+              "description": "Manage durable Fabric Storage objects.",
+              "version": "v1",
+              "baseUrl": "https://api.lab.build/storage/v1/",
+              "serviceDescription": {
+                "url": "https://api.lab.build/storage/v1/openapi.json",
+                "type": "application/openapi+json;version=3.1"
+              },
+              "documentationPage": {
+                "sourceId": "storage-reference",
+                "pageId": "storage-api"
+              }
+            }
+          ],
           "areas": [
             {
               "id": "guides",
@@ -38,6 +55,14 @@
                     { "kind": "page", "pageId": "security" },
                     { "kind": "page", "pageId": "reliability" }
                   ]
+                },
+                {
+                  "kind": "mount",
+                  "id": "api",
+                  "title": "API reference",
+                  "sourceId": "storage-reference",
+                  "routePrefix": "/docs/fabric/storage/guides/api",
+                  "defaultPage": "storage-api"
                 }
               ]
             }
@@ -87,5 +112,6 @@
       "file": "storage/reliability.md",
       "draft": false
     }
-  ]
+  ],
+  "skills": []
 }
