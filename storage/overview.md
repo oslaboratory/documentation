@@ -42,13 +42,7 @@ A production object lifecycle usually follows this sequence:
 6. Verify the stored object before publishing it to downstream consumers.
 7. Delete or retain the object according to the application lifecycle policy.
 
-```text
-client → application authorization → Fabric Storage
-   │              │                       │
-   │              ├─ organization scope   ├─ durable bytes
-   │              └─ business state       └─ object metadata
-   └─ never receives infrastructure credentials
-```
+::docs-storage-flow
 
 ## Start an integration
 
