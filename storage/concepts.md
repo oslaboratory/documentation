@@ -40,10 +40,9 @@ Database state and object state usually cannot participate in one atomic transac
 
 A common pattern is:
 
-```text
-planned → uploading → ready → deleting → deleted
-                 ↘ failed ↗
-```
+`planned → uploading → ready → deleting → deleted`
+
+`failed` is an explicit recovery state reachable from an incomplete transition.
 
 Each transition should be idempotent or detectable. Background repair can then resolve records left in an intermediate state after process or network failure.
 
