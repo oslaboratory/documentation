@@ -43,6 +43,7 @@ A production object lifecycle usually follows this sequence:
 7. Delete or retain the object according to the application lifecycle policy.
 
 ::docs-storage-flow
+::
 
 ## Start an integration
 
