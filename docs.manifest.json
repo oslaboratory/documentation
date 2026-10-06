@@ -24,10 +24,7 @@
                 "url": "https://api.lab.build/storage/v1/openapi.json",
                 "type": "application/openapi+json;version=3.1"
               },
-              "documentationPage": {
-                "sourceId": "storage-reference",
-                "pageId": "storage-api"
-              }
+              "documentationPage": { "sourceId": "storage-reference", "pageId": "storage-api" }
             }
           ],
           "areas": [
@@ -63,6 +60,30 @@
                   "sourceId": "storage-reference",
                   "routePrefix": "/docs/fabric/storage/guides/api",
                   "defaultPage": "storage-api"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compute",
+          "title": "Compute",
+          "routePrefix": "/docs/fabric/compute",
+          "defaultArea": "guides",
+          "areas": [
+            {
+              "id": "guides",
+              "title": "Guides",
+              "routePrefix": "/docs/fabric/compute/guides",
+              "defaultPage": { "sourceId": "central", "pageId": "compute-overview" },
+              "navigation": [
+                {
+                  "kind": "group",
+                  "id": "overview",
+                  "title": "Overview",
+                  "children": [
+                    { "kind": "page", "pageId": "compute-overview", "title": "Introduction" }
+                  ]
                 }
               ]
             }
@@ -110,6 +131,14 @@
       "description": "Build predictable failure handling and recovery workflows.",
       "slug": "reliability",
       "file": "storage/reliability.md",
+      "draft": false
+    },
+    {
+      "id": "compute-overview",
+      "title": "Fabric Compute",
+      "description": "Reproducible infrastructure for Kubernetes, virtual machines, and accelerated workloads.",
+      "slug": "overview",
+      "file": "compute/overview.md",
       "draft": false
     }
   ],
