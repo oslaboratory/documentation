@@ -29,4 +29,4 @@ Use whichever of these the environment offers:
 - When the pages do not cover a question, say so. Do not supply quotas, regions, prices, endpoints or defaults that no page states.
 - MCP results name each page's source: repository, file and the commit it was read at. Quote them when asked where a statement comes from.
 
-More specific skills: `fabric-compute-config` for machine configuration, `fabric-compute-operations` for running clusters with `computectl` and FabricLink, and `fabric-storage-integration` for building on Fabric Storage.
+For product work, install the product skill: `fabric-storage` for building on Fabric Storage, and `fabric-compute` for running and configuring Fabric Compute clusters.
