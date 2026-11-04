@@ -6,7 +6,6 @@ Central Fabric documentation, authored in the Nuxt Content folder layout. The pl
 
 ```
 content/fabric/
-  index.md             # /fabric, for agents only: the fabric-docs skill
   storage/
     .navigation.yml    # the fabric-storage skill, every page below
     index.md           # /fabric/storage, the skill's SKILL.md

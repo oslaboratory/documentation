@@ -20,7 +20,7 @@ Fabric Storage keeps the object bytes for applications built on Fabric. Your dat
 
 ## Instructions for coding agents
 
-Read the pages in the order above when designing an integration.
+Read the pages in the order above when designing an integration. For Fabric pages outside this skill, such as Fabric Compute, use the [documentation MCP server](/mcp) or [`llms.txt`](/llms.txt).
 
 - Take endpoints, quotas, regions and retention guarantees only from the Storage API page. The guides state none of them; do not invent them.
 - Keep credentials on the server. Never put them in browser or mobile code, client-visible configuration, examples or logs.
