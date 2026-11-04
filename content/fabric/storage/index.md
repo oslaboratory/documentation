@@ -1,5 +1,5 @@
 ---
-title: Fabric Storage
+title: Fabric Storage documentation
 description: Durable object storage for applications built on Fabric, with guides for planning an integration and the Storage API reference.
 icon: i-tabler-database
 navigation: false
