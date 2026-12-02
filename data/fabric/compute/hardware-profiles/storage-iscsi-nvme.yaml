@@ -1,0 +1,20 @@
+id: storage-iscsi-nvme
+group: metal
+order: 5
+label: "Kubernetes Storage Worker (iSCSI + NVMe/TCP)"
+summary: "amd64 storage worker with iscsi-tools, util-linux-tools, nvme-cli."
+hardwareNote: "Omits multipath-tools (not for production without /etc/multipath.conf) and zfs (auto-imports all discoverable pools)."
+docPath: "/fabric/compute/configure/storage/kubernetes"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/iscsi-tools"
+  - - "oslaboratory/compute/util-linux-tools"
+  - - "oslaboratory/compute/nvme-cli"

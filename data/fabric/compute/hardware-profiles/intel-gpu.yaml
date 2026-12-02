@@ -1,0 +1,17 @@
+id: intel-gpu
+group: accelerators
+order: 1
+label: "Intel GPU (Arc / Data Center GPU - i915 & Xe)"
+summary: "amd64 i915 and xe drivers (xe uses firmware from i915)."
+hardwareNote: "Add mei if your runtime needs MEI. Use xe.force_probe=<id> and i915.force_probe=!<id> if probe selection is required."
+docPath: "/fabric/compute/configure/accelerators/intel"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/i915"
+  - - "oslaboratory/compute/xe"

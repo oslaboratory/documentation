@@ -1,0 +1,16 @@
+id: bare-metal-arm64
+group: metal
+order: 3
+label: "Bare-Metal Server (arm64 UEFI)"
+summary: "arm64 UEFI server with sd-boot, PL011 serial, PXE halt guard."
+docPath: "/fabric/compute/installation/bare-metal"
+target: metal
+platform: metal
+arch: arm64
+secureBoot: false
+bootloader: sd-boot
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyAMA0"
+  - "compute.halt_if_installed=1"
+extensionPreferences: []

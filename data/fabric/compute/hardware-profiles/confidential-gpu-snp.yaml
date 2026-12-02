@@ -1,0 +1,20 @@
+id: confidential-gpu-snp
+group: amd
+order: 3
+label: "Confidential GPU Worker (AMD SEV-SNP + Kata + NVIDIA)"
+summary: "amd64 Kata SEV-SNP trio for Hopper/Blackwell passthrough (no host driver)."
+hardwareNote: "Bind GPUs to vfio-pci via PCIDriverRebindConfig; omit host NVIDIA drivers because the attested guest loads its own."
+docPath: "/fabric/compute/security/trusted-compute/nvidia"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/kata-containers"
+  - - "oslaboratory/compute/kata-containers-snp"
+  - - "oslaboratory/compute/kata-containers-nvidia-gpu-snp"

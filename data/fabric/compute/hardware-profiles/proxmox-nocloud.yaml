@@ -1,0 +1,16 @@
+id: proxmox-nocloud
+group: cloud
+order: 1
+label: "Proxmox / KVM (NoCloud)"
+summary: "NoCloud image with qemu-guest-agent and serial console."
+docPath: "/fabric/compute/installation/virtual-machines/nocloud"
+target: cloud
+platform: nocloud
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+extensionPreferences:
+  - - "oslaboratory/compute/qemu-guest-agent"

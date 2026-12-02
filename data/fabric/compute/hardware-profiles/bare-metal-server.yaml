@@ -1,0 +1,17 @@
+id: bare-metal-server
+group: metal
+order: 2
+label: "Bare-Metal Server (x86-64 + IPMI)"
+summary: "amd64 rack server with VGA + COM1 serial and PXE halt guard."
+hardwareNote: "Add intel-ucode or amd-ucode manually if you need early microcode (amd64-only extensions require single-arch installer archives)."
+docPath: "/fabric/compute/installation/bare-metal"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences: []

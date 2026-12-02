@@ -1,0 +1,22 @@
+id: dgx-spark
+group: nvidia
+order: 5
+label: "NVIDIA GB10 / DGX Spark (arm64)"
+summary: "arm64 UEFI with GB10 UART earlycon/console, open NVIDIA modules, toolkit, glibc."
+hardwareNote: "GPUDirect RDMA is unsupported on GB10; if open modules stall on boot, swap to nonfree-kmod-nvidia-lts + nvidia-container-toolkit-lts."
+docPath: "/fabric/compute/configure/accelerators/nvidia"
+target: metal
+platform: metal
+arch: arm64
+secureBoot: false
+bootloader: sd-boot
+extraKernelArgs:
+  - "earlycon=uart,mmio32,0x16A00000"
+  - "console=ttyS0,921600"
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/glibc"
+  - - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-production"
+    - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-lts"
+  - - "oslaboratory/compute/nvidia-container-toolkit-production"
+    - "oslaboratory/compute/nvidia-container-toolkit-lts"

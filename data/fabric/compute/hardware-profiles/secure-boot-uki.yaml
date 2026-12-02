@@ -1,0 +1,14 @@
+id: secure-boot-uki
+group: metal
+order: 4
+label: "Secure Boot (UEFI signed UKI)"
+summary: "amd64 UEFI Secure Boot via sd-boot with allowlisted kernel args."
+docPath: "/fabric/compute/installation/bare-metal/secure-boot"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: true
+bootloader: sd-boot
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences: []

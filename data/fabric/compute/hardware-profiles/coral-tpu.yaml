@@ -1,0 +1,16 @@
+id: coral-tpu
+group: accelerators
+order: 6
+label: "Coral Edge TPU (gasket-driver)"
+summary: "gasket and apex drivers for PCIe / M.2 Edge TPUs (amd64 or arm64)."
+hardwareNote: "Load apex via KernelModuleConfig."
+docPath: "/fabric/compute/configure/accelerators/inference-cards"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/gasket-driver"

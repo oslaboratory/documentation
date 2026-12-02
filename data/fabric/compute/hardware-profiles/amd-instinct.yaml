@@ -1,0 +1,18 @@
+id: amd-instinct
+group: amd
+order: 2
+label: "AMD Instinct Server (MI250X / MI300X / MI325X / MI350X)"
+summary: "amd64 ROCm server with amdgpu, IPMI serial, PXE halt guard."
+hardwareNote: "amdgpu is amd64-only (KFD required by ROCm). Publish the single-architecture installer archive for upgrades."
+docPath: "/fabric/compute/configure/accelerators/amd"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/amdgpu"

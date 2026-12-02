@@ -1,0 +1,20 @@
+id: nvidia-legacy
+group: nvidia
+order: 6
+label: "NVIDIA Pre-Turing Server (Maxwell / Pascal / Volta - V100)"
+summary: "amd64 proprietary LTS modules, LTS container toolkit, glibc."
+hardwareNote: "Pre-Turing GPUs are unsupported by open modules and require nonfree-kmod-nvidia-lts with nvidia-container-toolkit-lts."
+docPath: "/fabric/compute/configure/accelerators/nvidia"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/glibc"
+  - - "oslaboratory/compute/nonfree-kmod-nvidia-lts"
+  - - "oslaboratory/compute/nvidia-container-toolkit-lts"

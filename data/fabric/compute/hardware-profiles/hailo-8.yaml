@@ -1,0 +1,16 @@
+id: hailo-8
+group: accelerators
+order: 5
+label: "Hailo-8 Inference (hailort)"
+summary: "hailo_pci driver and Hailo-8 firmware (amd64 or arm64)."
+hardwareNote: "Load hailo_pci via KernelModuleConfig and match container HailoRT version to the extension version."
+docPath: "/fabric/compute/configure/accelerators/inference-cards"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/hailort"

@@ -1,0 +1,12 @@
+id: blank-stock
+group: metal
+order: 1
+label: "Stock (empty schematic)"
+summary: "Empty customization: {} with base defaults."
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs: []
+extensionPreferences: []

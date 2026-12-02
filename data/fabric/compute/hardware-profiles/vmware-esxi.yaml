@@ -1,0 +1,14 @@
+id: vmware-esxi
+group: cloud
+order: 2
+label: "VMware ESXi"
+summary: "VMware platform image with vmware-guest-agent."
+docPath: "/fabric/compute/installation/virtual-machines/vmware"
+target: cloud
+platform: vmware
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs: []
+extensionPreferences:
+  - - "oslaboratory/compute/vmware-guest-agent"

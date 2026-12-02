@@ -1,0 +1,18 @@
+id: qualcomm-ai100
+group: accelerators
+order: 7
+label: "Qualcomm Cloud AI 100 (qaic)"
+summary: "qaic and mhi drivers (amd64 or arm64)."
+hardwareNote: "Load qaic via KernelModuleConfig and supply qcom/aic100 firmware via a custom firmware extension."
+docPath: "/fabric/compute/configure/accelerators/inference-cards"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/qaic"

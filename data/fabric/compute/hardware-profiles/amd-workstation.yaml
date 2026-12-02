@@ -1,0 +1,16 @@
+id: amd-workstation
+group: amd
+order: 1
+label: "AMD Radeon Workstation (RDNA / Radeon PRO)"
+summary: "amd64 workstation with amdgpu driver and firmware."
+hardwareNote: "amdgpu is amd64-only (arm64 lacks KFD). Publish the single-architecture installer archive for upgrades."
+docPath: "/fabric/compute/configure/accelerators/amd"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/amdgpu"

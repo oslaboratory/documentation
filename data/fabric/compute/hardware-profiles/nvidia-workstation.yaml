@@ -1,0 +1,20 @@
+id: nvidia-workstation
+group: nvidia
+order: 1
+label: "NVIDIA Workstation (Turing+ / RTX)"
+summary: "amd64 open modules, container toolkit, glibc, VGA console."
+hardwareNote: "Requires KernelModuleConfig (nvidia, nvidia_uvm, nvidia_drm, nvidia_modeset) and SysctlConfig net.core.bpf_jit_harden=1."
+docPath: "/fabric/compute/configure/accelerators/nvidia"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/glibc"
+  - - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-production"
+    - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-lts"
+  - - "oslaboratory/compute/nvidia-container-toolkit-production"
+    - "oslaboratory/compute/nvidia-container-toolkit-lts"

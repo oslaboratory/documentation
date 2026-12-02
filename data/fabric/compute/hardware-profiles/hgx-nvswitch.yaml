@@ -1,0 +1,25 @@
+id: hgx-nvswitch
+group: nvidia
+order: 3
+label: "NVIDIA HGX / DGX NVSwitch (A100 / H100 / H200 / B200 / B300)"
+summary: "amd64 NVSwitch + GPUDirect RDMA: open modules, toolkit, Fabric Manager, gdrdrv, glibc."
+hardwareNote: "Also load ib_umad (for Fabric Manager) and gdrdrv (for GPUDirect RDMA) via KernelModuleConfig. See YAML tab for machine config."
+docPath: "/fabric/compute/configure/gpu-clusters/commission"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/glibc"
+  - - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-production"
+    - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-lts"
+  - - "oslaboratory/compute/nvidia-container-toolkit-production"
+    - "oslaboratory/compute/nvidia-container-toolkit-lts"
+  - - "oslaboratory/compute/nvidia-fabricmanager-production"
+    - "oslaboratory/compute/nvidia-fabricmanager-lts"
+  - - "oslaboratory/compute/nvidia-gdrdrv-device"

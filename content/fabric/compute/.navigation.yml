@@ -1,0 +1,7 @@
+title: Fabric Compute
+skill:
+  name: fabric-compute
+  description: Operate and configure Fabric Compute clusters and nodes. Use for FabricLink, the cluster management network; computectl commands for bootstrap, upgrade, inspection and troubleshooting; and the machine configuration YAML and kernel parameters a node runs on.
+  exclude:
+    - /docs/fabric/compute/reference/api/**
+    - /docs/fabric/compute/reference/nix/**

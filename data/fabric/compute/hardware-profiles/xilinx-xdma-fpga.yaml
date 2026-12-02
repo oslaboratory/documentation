@@ -1,0 +1,18 @@
+id: xilinx-xdma-fpga
+group: accelerators
+order: 4
+label: "Xilinx XDMA FPGA"
+summary: "amd64 reference xdma-driver PCIe DMA module."
+hardwareNote: "Load xdma via KernelModuleConfig. xdma-driver is amd64-only."
+docPath: "/fabric/compute/configure/accelerators/xdma"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/xdma-driver"

@@ -1,0 +1,23 @@
+id: nvidia-grace-arm64
+group: nvidia
+order: 4
+label: "NVIDIA Grace / Arm64 Server (GH200 / GB200)"
+summary: "arm64 UEFI: open modules, toolkit, gdrdrv, glibc, PL011 serial."
+hardwareNote: "Add nvidia-fabricmanager only on host-managed NVSwitch topologies (NVL72 switch trays run NMX separately)."
+docPath: "/fabric/compute/configure/gpu-clusters/commission"
+target: metal
+platform: metal
+arch: arm64
+secureBoot: false
+bootloader: sd-boot
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyAMA0"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/glibc"
+  - - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-production"
+    - "oslaboratory/compute/nvidia-open-gpu-kernel-modules-lts"
+  - - "oslaboratory/compute/nvidia-container-toolkit-production"
+    - "oslaboratory/compute/nvidia-container-toolkit-lts"
+  - - "oslaboratory/compute/nvidia-gdrdrv-device"

@@ -1,0 +1,13 @@
+id: cloud-aws
+group: cloud
+order: 3
+label: "AWS EC2"
+summary: "Stock AWS disk image for AMI import."
+docPath: "/fabric/compute/installation/cloud/aws"
+target: cloud
+platform: aws
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs: []
+extensionPreferences: []

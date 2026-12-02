@@ -1,0 +1,16 @@
+groups:
+  - id: nvidia
+    label: "NVIDIA GPUs (Desktop to SuperPOD)"
+    order: 1
+  - id: amd
+    label: "AMD GPUs & Confidential Compute"
+    order: 2
+  - id: accelerators
+    label: "Intel, Tenstorrent, FPGA & Inference"
+    order: 3
+  - id: metal
+    label: "Bare Metal, Storage & Sandboxes"
+    order: 4
+  - id: cloud
+    label: "Cloud & Virtualization"
+    order: 5

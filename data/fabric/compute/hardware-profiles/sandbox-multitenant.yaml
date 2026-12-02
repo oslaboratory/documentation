@@ -1,0 +1,16 @@
+id: sandbox-multitenant
+group: metal
+order: 6
+label: "Sandbox Worker (gVisor + Kata)"
+summary: "gVisor and Kata Containers isolation runtimes."
+docPath: "/fabric/compute/security/trusted-compute"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/gvisor"
+  - - "oslaboratory/compute/kata-containers"

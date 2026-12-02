@@ -1,0 +1,18 @@
+id: tenstorrent-ai
+group: accelerators
+order: 3
+label: "Tenstorrent (Wormhole / Blackhole)"
+summary: "amd64 worker with tenstorrent driver, IPMI serial, PXE halt guard."
+hardwareNote: "Load tenstorrent via KernelModuleConfig. Kubernetes DRA allocator requires amd64 and both /dev/hugepages and /dev/hugepages-1G."
+docPath: "/fabric/compute/configure/accelerators/tenstorrent"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+  - "console=ttyS0,115200n8"
+  - "compute.halt_if_installed=1"
+extensionPreferences:
+  - - "oslaboratory/compute/tenstorrent"

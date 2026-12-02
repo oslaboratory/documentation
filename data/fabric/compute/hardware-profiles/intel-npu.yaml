@@ -1,0 +1,16 @@
+id: intel-npu
+group: accelerators
+order: 2
+label: "Intel NPU (Core Ultra - intel-npu)"
+summary: "amd64 intel_vpu driver and firmware."
+hardwareNote: "intel-npu is amd64-only. Publish the single-architecture installer archive for upgrades."
+docPath: "/fabric/compute/configure/accelerators/intel"
+target: metal
+platform: metal
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "console=tty0"
+extensionPreferences:
+  - - "oslaboratory/compute/intel-npu"
