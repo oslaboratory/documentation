@@ -1,0 +1,20 @@
+id: google-cloud-tpu
+group: accelerators
+order: 8
+label: "Google Cloud TPU (v5e / v5p / v6e / TPU7x)"
+summary: "Compute Engine GCP image with TPU kernel arguments, VFIO unsafe interrupts, and TCP tuning."
+hardwareNote: "Import with GVNIC and UEFI_COMPATIBLE; add intel_iommu=on,sm_on for v5p or TPU7x and bind TPU PCI functions with PCIDriverRebindConfig."
+docPath: "/fabric/compute/configure/accelerators/cloud-tpu"
+target: cloud
+platform: gcp
+arch: amd64
+secureBoot: false
+bootloader: auto
+extraKernelArgs:
+  - "idle=poll"
+  - "transparent_hugepage=always"
+  - "iommu.passthrough=0"
+  - "panic=-1"
+  - "vfio_iommu_type1.allow_unsafe_interrupts=1"
+  - "tcp_cubic.hystart_detect=2"
+extensionPreferences: []
