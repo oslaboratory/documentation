@@ -4,7 +4,7 @@ Central Fabric documentation, authored in the Nuxt Content folder layout. The pl
 
 ## Scope
 
-This repository holds the hand-authored Fabric Storage and Fabric Compute guides, plus the structured Image Factory hardware profiles. Code-generated Compute references (CLI, configuration schemas, kernel parameters, Protobuf API, extensions, drivers, Image Factory configuration, and the Nix reference) are produced from source and live in `oslaboratory/compute`, where their generators run.
+This repository holds the hand-authored Fabric Storage and Fabric Compute guides, the Compute reference landing pages, and the structured Image Factory hardware profiles. Code-generated Compute references (CLI, configuration schemas, kernel parameters, Protobuf API, extensions, drivers, Image Factory configuration, and the Nix reference) are produced from source and live in `oslaboratory/compute`, where their generators run.
 
 ## Layout
 
@@ -29,11 +29,14 @@ content/fabric/compute/
   4.networking/        # /fabric/compute/networking/*
   5.operate/           # /fabric/compute/operate/*
   6.security/          # /fabric/compute/security/*
-  7.extend/            # /fabric/compute/extend/*
+  7.sovereignty/       # /fabric/compute/sovereignty/*
+  8.extend/            # /fabric/compute/extend/*
   9.reference/         # /fabric/compute/reference/*
     .navigation.yml
-    0.index.md
-    9.glossary.md
+    00.index.md        # reference landing page
+    09.glossary.md
+    10.computeconfig.md
+    11.document-map.md
 
 data/fabric/compute/hardware-profiles/
   _groups.yaml         # ordered profile groups
@@ -49,7 +52,7 @@ data/fabric/compute/hardware-profiles/
 
 ## Compute reference pages
 
-`content/fabric/compute/9.reference/` holds only the reference landing page and the glossary. The generated reference pages live under `9.reference/` in `oslaboratory/compute` and are served beside these two pages. Do not copy generated pages into this repository; change the generator or its source in `oslaboratory/compute` instead.
+`content/fabric/compute/9.reference/` holds only the hand-authored reference pages: the landing page, the glossary, the `computeconfig` client configuration reference, and the configuration document map. The generated reference pages live under `9.reference/` in `oslaboratory/compute` and are served beside these pages. Do not copy generated pages into this repository; change the generator or its source in `oslaboratory/compute` instead.
 
 ## Image Factory hardware profiles
 
