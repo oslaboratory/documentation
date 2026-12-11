@@ -1,0 +1,25 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: beegfs-rdma-striped
+provisioner: beegfs.csi.netapp.com
+parameters:
+  sysMgmtdHost: beegfs-mgmtd.beegfs.svc.cluster.local
+  volDirBasePath: /k8s-csi
+  stripePattern/storagePoolID: "1"
+  stripePattern/chunkSize: 524288B
+  stripePattern/numTargets: "4"
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: training-checkpoints
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: beegfs-rdma-striped
+  resources:
+    requests:
+      storage: 100Gi

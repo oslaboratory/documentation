@@ -1,0 +1,118 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: csi-beegfs-controller
+spec:
+  template:
+    spec:
+      dnsPolicy: ClusterFirstWithHostNet
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+      initContainers:
+        - name: install-osutils
+          image: busybox:musl
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              cp /bin/busybox /osutils/busybox
+              chmod 0755 /osutils/busybox
+              for cmd in sh lsmod modprobe touch umount nslookup sed grep awk tr cut head; do
+                ln -sf /osutils/busybox "/osutils/$cmd"
+              done
+              cat > /osutils/mount <<'WRAPPER'
+              #!/osutils/sh
+              set -e
+              export PATH="/osutils"
+              fstype=""
+              opts=""
+              prev=""
+              for arg in "$@"; do
+                case "$prev" in
+                  -t) fstype="$arg"; prev=""; continue ;;
+                  -o) opts="$arg"; prev=""; continue ;;
+                esac
+                case "$arg" in
+                  -t|-o) prev="$arg" ;;
+                  -t*) fstype="${arg#-t}" ;;
+                  -o*) opts="${arg#-o}" ;;
+                esac
+              done
+              if [ "$fstype" = "beegfs" ]; then
+                cfg=$(printf '%s' "$opts" | tr ',' '\n' | sed -n 's/^cfgFile=//p' | head -n 1)
+                if [ -n "$cfg" ] && [ -f "$cfg" ]; then
+                  host=$(sed -n 's/^[[:space:]]*sysMgmtdHost[[:space:]]*=[[:space:]]*//p' "$cfg" | tr -d ' \t\r' | head -n 1)
+                  case "$host" in
+                    ""|[0-9]*.[0-9]*.[0-9]*.[0-9]*|*:*) ;;
+                    *)
+                      ip=$(nslookup "$host" 2>/dev/null | awk '/^Address[[:space:]]+[0-9]+:/{a=$3} /^Address:[[:space:]]/{a=$2} END{print a}' | sed 's/%.*//')
+                      if [ -n "$ip" ]; then
+                        sed -i "s|^[[:space:]]*sysMgmtdHost[[:space:]]*=.*|sysMgmtdHost = $ip|" "$cfg"
+                      fi
+                      ;;
+                  esac
+                fi
+                exec /osutils/busybox mount "$@"
+              fi
+              exec /osutils/busybox mount "$@"
+              WRAPPER
+              chmod 0755 /osutils/mount
+          volumeMounts:
+            - name: osutils
+              mountPath: /osutils
+        - name: install-beegfs-cli
+          image: alpine:3.21
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              arch=$(uname -m)
+              case "$arch" in
+                x86_64)
+                  pkg="beegfs-go_8.4.2_linux_amd64.tar.gz"
+                  sha="075b761d1a02bfe5a28b5934fcf2a7cc4c4dbc1a9891756dcedc12d54ab0badb"
+                  ;;
+                aarch64)
+                  pkg="beegfs-go_8.4.2_linux_arm64.tar.gz"
+                  sha="be5c9e9d340945c42a6dca3709f646ddc87582289beaf5c13ce6f172c93cb6c9"
+                  ;;
+                *)
+                  echo "unsupported arch: $arch" >&2
+                  exit 1
+                  ;;
+              esac
+              wget -qO /tmp/beegfs-go.tar.gz "https://github.com/ThinkParQ/beegfs-go/releases/download/v8.4.2/$pkg"
+              printf '%s  /tmp/beegfs-go.tar.gz\n' "$sha" | sha256sum -c -
+              tar -xzf /tmp/beegfs-go.tar.gz -C /osutils beegfs
+              chmod 0755 /osutils/beegfs
+          volumeMounts:
+            - name: osutils
+              mountPath: /osutils
+      containers:
+        - name: beegfs
+          volumeMounts:
+            - name: host-dir
+              mountPath: /host
+              $patch: delete
+            - name: osutils
+              mountPath: /osutils
+            - name: client-conf-template
+              mountPath: /etc/beegfs/beegfs-client.conf
+              subPath: beegfs-client.conf
+              readOnly: true
+            - name: plugin-dir
+              mountPath: /var/lib/kubelet/plugins/beegfs.csi.netapp.com
+              mountPropagation: Bidirectional
+      volumes:
+        - name: host-dir
+          $patch: delete
+        - name: osutils
+          emptyDir: {}
+        - name: client-conf-template
+          configMap:
+            name: csi-beegfs-client-conf

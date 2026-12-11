@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cufile-strict-gds
+data:
+  cufile.json: |
+    {
+      "logging": {
+        "level": "ERROR"
+      },
+      "properties": {
+        "allow_compat_mode": false,
+        "use_pci_p2pdma": true
+      },
+      "fs": {
+        "generic": {
+          "posix_unaligned_writes": false
+        }
+      }
+    }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beegfs-gds-qualify
+spec:
+  runtimeClassName: nvidia
+  containers:
+    - name: gds
+      image: nvcr.io/nvidia/cuda:13.2.1-devel-ubuntu24.04
+      command:
+        - sleep
+        - infinity
+      securityContext:
+        capabilities:
+          add:
+            - IPC_LOCK
+      resources:
+        limits:
+          nvidia.com/gpu: 1
+          rdma/rdma_ib: 1
+      env:
+        - name: NVIDIA_GDS
+          value: "enabled"
+        - name: CUFILE_ENV_PATH_JSON
+          value: /etc/cufile.json
+      volumeMounts:
+        - name: checkpoints
+          mountPath: /mnt/beegfs
+        - name: cufile-config
+          mountPath: /etc/cufile.json
+          subPath: cufile.json
+          readOnly: true
+  volumes:
+    - name: checkpoints
+      persistentVolumeClaim:
+        claimName: training-checkpoints
+    - name: cufile-config
+      configMap:
+        name: cufile-strict-gds
