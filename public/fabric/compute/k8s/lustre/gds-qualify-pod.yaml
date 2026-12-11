@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lustre-qual
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cufile-strict-gds
+  namespace: lustre-qual
+data:
+  cufile.json: |
+    {
+      "properties": {
+        "allow_compat_mode": false,
+        "use_pci_p2pdma": false,
+        "rdma_dynamic_routing": true,
+        "rdma_dynamic_routing_order": ["P2P"]
+      },
+      "fs": {
+        "generic": {
+          "posix_unaligned_writes": false
+        },
+        "lustre": {
+          "posix_gds_min_kb": 0,
+          "rdma_dev_addr_list": ["198.51.100.25"]
+        }
+      }
+    }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lustre-gds-qualify
+  namespace: lustre-qual
+spec:
+  runtimeClassName: nvidia
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  hostNetwork: true
+  nodeSelector:
+    kubernetes.io/hostname: worker-1
+    storage.lab.build.node-restriction.kubernetes.io/lustre-scratch: "true"
+  containers:
+    - name: gds
+      image: nvcr.io/nvidia/cuda:13.2.1-devel-ubuntu24.04
+      command:
+        - sleep
+        - infinity
+      securityContext:
+        runAsUser: 0
+        capabilities:
+          add:
+            - IPC_LOCK
+      resources:
+        limits:
+          nvidia.com/gpu: 1
+          rdma/rdma_ib: 1
+      env:
+        - name: NVIDIA_GDS
+          value: "enabled"
+        - name: CUFILE_ENV_PATH_JSON
+          value: /etc/lustre-gds/cufile.json
+      volumeMounts:
+        - name: scratch
+          mountPath: /mnt/lustre
+        - name: cufile-config
+          mountPath: /etc/lustre-gds
+          readOnly: true
+  volumes:
+    - name: scratch
+      hostPath:
+        path: /var/mnt/lustre-scratch
+        type: Directory
+    - name: cufile-config
+      configMap:
+        name: cufile-strict-gds
