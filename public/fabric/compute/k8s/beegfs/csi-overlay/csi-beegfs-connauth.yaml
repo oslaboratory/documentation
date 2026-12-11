@@ -1,0 +1,3 @@
+- sysMgmtdHost: beegfs-mgmtd.beegfs.svc.cluster.local
+  encoding: base64
+  connAuth: "<base64-encoded-conn-auth-bytes>"

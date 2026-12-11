@@ -1,0 +1,11 @@
+config:
+  connInterfaces:
+    - ib0
+    - ib1
+  connRDMAInterfaces:
+    - ib0
+    - ib1
+  beegfsClientConf:
+    connUseRDMA: "true"
+    connRDMAKeyType: register
+    connMgmtdPort: "8008"
