@@ -4,23 +4,11 @@ Central Fabric documentation, authored in the Nuxt Content folder layout. The pl
 
 ## Scope
 
-This repository holds the hand-authored Fabric Storage and Fabric Compute guides, the Compute reference landing pages, and the structured Image Factory hardware profiles. Code-generated Compute references (CLI, configuration schemas, kernel parameters, Protobuf API, extensions, drivers, Image Factory configuration, and the Nix reference) are produced from source and live in `oslaboratory/compute`, where their generators run.
+This repository holds the hand-authored Fabric Compute guides, the Compute reference landing pages, and the structured Image Factory hardware profiles. Code-generated Compute references (CLI, configuration schemas, kernel parameters, Protobuf API, extensions, drivers, Image Factory configuration, and the Nix reference) are produced from source and live in `oslaboratory/compute`, where their generators run.
 
 ## Layout
 
 ```
-content/fabric/storage/
-  1.guides/            # /fabric/storage/guides/*
-    .navigation.yml
-    1.overview.md
-    2.quickstart.md
-    3.concepts.md
-    4.security.md
-    5.reliability.md
-  2.api/               # /fabric/storage/api
-    .navigation.yml
-    1.index.md
-
 content/fabric/compute/
   .navigation.yml
   1.get-started/       # /fabric/compute/get-started/*
@@ -46,9 +34,8 @@ data/fabric/compute/hardware-profiles/
 - Numeric prefixes order pages and folders; they are not part of the URL.
 - `.navigation.yml` sets each section's `title` and `icon` (`i-tabler-*`).
 - Every page has frontmatter with `title`, `description`, and `icon`, plus `navigation` and `links` where needed. Page bodies have no H1; the title comes from frontmatter.
-- Internal links are root-relative without the `/docs` prefix, e.g. `/fabric/storage/guides/quickstart` or `/fabric/compute/get-started`.
+- Internal links are root-relative without the `/docs` prefix, e.g. `/fabric/compute/get-started`.
 - Use Nuxt UI prose components (`::note`, `::tip`, `::warning`, `::caution`, `::callout`, `::steps`, `::field-group`). Custom components are not available.
-- The Storage API page carries the API descriptor: version and base URL in the page, and the OpenAPI description as a frontmatter `links` entry.
 
 ## Compute reference pages
 
