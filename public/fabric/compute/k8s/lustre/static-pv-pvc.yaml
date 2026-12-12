@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lustre-workloads
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lustre-scratch
+spec:
+  capacity:
+    storage: 100Gi
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    namespace: lustre-workloads
+    name: lustre-scratch
+  hostPath:
+    path: /var/mnt/lustre-scratch
+    type: Directory
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: storage.lab.build.node-restriction.kubernetes.io/lustre-scratch
+              operator: In
+              values:
+                - "true"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lustre-scratch
+  namespace: lustre-workloads
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: lustre-scratch
+  resources:
+    requests:
+      storage: 100Gi
